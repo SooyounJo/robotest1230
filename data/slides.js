@@ -50,7 +50,7 @@ export const SLIDES = [
     status: "",
     horizon: 1,
     soft: 0.7,
-    hint: "The robot will say hello when you come closer",
+    hint: "",
     blob: { x: 0.5, y: 0.8, r: 1.9, m: 0 },
     pulse: { p: 7.7, a: 0.3, v: 0 },
     ring: { w: 0.11, s: 0.9 },

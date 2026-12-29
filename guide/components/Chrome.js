@@ -134,7 +134,7 @@ export function StepBar({ current }) {
 }
 
 // 하단 음성 안내 (.bottom .listen): state "idle" = Speak to enter / "voicing" = Listening… (막대가 커진다)
-// hint를 주면 음성 안내 대신 안내 문구 (.hint, Waiting 화면)
+// hint를 주면 음성 안내 대신 안내 문구. 빈 문자열이면 하단을 비운다 (Waiting 화면)
 export function VoiceBar({ state = "idle", hint }) {
   const voicing = state === "voicing";
   const bars = voicing ? [0.55, 0.7, 1, 0.75, 0.55] : [0.34, 0.56, 0.34];
@@ -161,7 +161,7 @@ export function VoiceBar({ state = "idle", hint }) {
         >
           {hint}
         </span>
-      ) : (
+      ) : hint === "" ? null : (
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <span
             style={{
