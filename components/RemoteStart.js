@@ -5,8 +5,14 @@ import { useEffect, useState } from "react";
 // (브라우저는 사용자가 한 번 눌러야 소리를 내 준다. 시작하기 버튼이 그 한 번)
 export default function RemoteStart({ room, status, phones, configured, onStart }) {
   const [url, setUrl] = useState("");
+  const [beamUrl, setBeamUrl] = useState("");
+  const [beamTextUrl, setBeamTextUrl] = useState("");
   const [qr, setQr] = useState(null);
-  useEffect(() => { setUrl(`${location.origin}/control?room=${room}`); }, [room]);
+  useEffect(() => {
+    setUrl(`${location.origin}/control?room=${room}`);
+    setBeamUrl(`${location.origin}/beam?room=${room}`);
+    setBeamTextUrl(`${location.origin}/beam/text?room=${room}`);
+  }, [room]);
   useEffect(() => {
     if (!url) return;
     let alive = true;
@@ -55,6 +61,8 @@ export default function RemoteStart({ room, status, phones, configured, onStart 
             <button type="button" className={canFull ? "" : "pri"} onClick={() => onStart(false)}>{canFull ? "창 그대로 시작" : "시작하기"}</button>
           </div>
           <p className="rs-room">방 <code>{room}</code>{url ? <> · <span>{url.replace(/^https?:\/\//, "")}</span></> : null}</p>
+          {beamUrl ? <p className="rs-room">빔 · <a href={beamUrl} target="_blank" rel="noreferrer">{beamUrl.replace(/^https?:\/\//, "")}</a></p> : null}
+          {beamTextUrl ? <p className="rs-room">빔 텍스트 · <a href={beamTextUrl} target="_blank" rel="noreferrer">{beamTextUrl.replace(/^https?:\/\//, "")}</a></p> : null}
         </div>
       </div>
     </div>

@@ -41,6 +41,7 @@ function Pair() {
   const copy = (t) => { navigator.clipboard?.writeText(t).then(() => { setCopied(t); setTimeout(() => setCopied(""), 1600); }, () => {}); };
   const pcStart = `${origin}/?remote`;
   const pcRoom = made ? `${origin}/?room=${made}` : "";
+  const beamTextRoom = made ? `${origin}/beam/text?room=${made}` : "";
   const host = origin.replace(/^https?:\/\//, "");
   return (
     <section className="ctl-pair">
@@ -88,6 +89,12 @@ function Pair() {
             <div className="ctl-row">
               <button type="button" onClick={() => copy(pcRoom)}>{copied === pcRoom ? "복사됨" : "복사"}</button>
               <button type="button" className="pri" onClick={() => location.assign(`/control?room=${made}`)}>리모컨 열기</button>
+            </div>
+            <span className="ctl-k">빔 텍스트</span>
+            <code className="ctl-link">{beamTextRoom}</code>
+            <div className="ctl-row">
+              <button type="button" onClick={() => copy(beamTextRoom)}>{copied === beamTextRoom ? "복사됨" : "복사"}</button>
+              <button type="button" className="pri" onClick={() => window.open(beamTextRoom, "_blank")}>빔 텍스트 열기</button>
             </div>
           </div>
         ) : null}
@@ -205,8 +212,8 @@ function Remote({ room }) {
               <button type="button" className="ctl-again" onClick={() => send("go", { i: st.i })}>이 장면 다시</button>
             </div>
             <div className="ctl-steps">
-              {st.steps.map((x) => (
-                <button type="button" key={x.i} aria-current={x.i === st.i ? "step" : undefined} className={x.part === 1 ? "p1" : undefined} onClick={() => send("go", { i: x.i })}>{x.label}</button>
+              {st.steps.map((x, n) => (
+                <button type="button" key={x.i} aria-current={x.i === st.i ? "step" : undefined} className={x.part === 1 ? "p1" : undefined} onClick={() => send("go", { i: x.i })}>{n + 1} {x.label}</button>
               ))}
             </div>
             <div className="ctl-opt">
@@ -254,6 +261,7 @@ function Remote({ room }) {
       ) : null}
 
       <div className="ctl-dock">
+        <a className="ctl-beam" href={`/beam/text?room=${room}`} target="_blank" rel="noreferrer">빔 텍스트</a>
         <a className="ctl-beam" href={`/control/beam?room=${room}`}>빔 조정</a>
       </div>
     </>
