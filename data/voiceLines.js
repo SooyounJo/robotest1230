@@ -10,7 +10,7 @@ export const VOICE = {
 
 export const LINES = {
   Listening: "Reading the board for today's topic",
-  Refine: "What would you like to talk about on this topic? Just say it freely.",
+  Refine: "It seems you're focusing on this topic",
   Notes: "Write your ideas on post-its and stick them on the board. I'll read them as you go.",
   Pushed: "Someone is below me. I'll wait, and move again when the space is clear.",
   Follow: "Now I'm looking at the right side.",

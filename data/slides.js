@@ -86,8 +86,7 @@ export const SLIDES = [
     pulse: { p: 6.0, a: 0.35, v: 1 },
     ring: { w: 0.14, s: 1 },
     L: [],
-    html: `<div class="c" style="top:${Y(100)}"><p class="t-l">What would you like to talk about on this topic?</p></div>
-      <div class="c" style="top:${Y(320)}"><p class="t-s" style="color:var(--mute)">Whose rest is it? What scene comes to mind? Just say it freely</p></div>
+    html: `<div class="c" style="top:${Y(100)}"><p class="t-l">It seems you're focusing on this topic</p></div>
       <div class="field float"><button class="pill" style="left:${X(358)};top:${Y(420)}">Commute</button><button class="pill" style="left:${X(860)};top:${Y(455)}">Lunch break</button><button class="pill" style="left:${X(478)};top:${Y(555)}">Hardly anywhere to rest</button><button class="pill keeper" style="left:${X(788)};top:${Y(655)}">Plants &amp; nature</button></div>`,
   },
 
