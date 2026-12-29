@@ -9,7 +9,7 @@ export const VOICE = {
 };
 
 export const LINES = {
-  Listening: "Hi, I'm the robot on this board. What shall we talk about today?",
+  Listening: "Reading the board for today's topic",
   Refine: "What would you like to talk about on this topic? Just say it freely.",
   Notes: "Write your ideas on post-its and stick them on the board. I'll read them as you go.",
   Pushed: "Someone is below me. I'll wait, and move again when the space is clear.",

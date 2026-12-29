@@ -47,7 +47,7 @@ export default function RemoteStart({ room, status, phones, configured, onStart 
           <ol className="rs-steps">
             <li><b>폰 카메라로 QR을 찍어</b> 리모컨을 엽니다.</li>
             <li>연결되면 아래 <b>시작하기</b>를 누릅니다. 이 클릭으로 소리가 켜집니다.</li>
-            <li>그다음부터 재생·장면·속도·소리·대사는 폰에서 조종합니다.</li>
+            <li>그다음부터 재생·장면·속도·소리는 폰에서 조종합니다.</li>
           </ol>
           <div className={`rs-state ${state[0]}`}><i />{state[1]}</div>
           <div className="rs-btns">

@@ -15,7 +15,7 @@ export default function Screen() {
           <>
             Looking again,
             <br />
-            biggest impact first.
+            biggest impact first
           </>
         }
       />

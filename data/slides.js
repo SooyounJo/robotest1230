@@ -70,7 +70,7 @@ export const SLIDES = [
     ring: { w: 0.145, s: 1 },
     L: [core()],
     intro: "listen",
-    html: `<div class="c" data-k="q" style="top:${Y(200)}"><p class="t-l">What shall we talk about today?</p></div>
+    html: `<div class="c" data-k="q" style="top:${Y(200)}"><p class="t-l">Reading the board for today's topic</p></div>
       <div class="row" style="top:${Y(454)}"><span class="lead" data-k="topic">Seoul, 2030</span><button class="pill" data-go="+1">Purpose: ideas about rest</button><button class="pill" data-go="+1">4 people, 30 min</button><button class="pill ghost">+ Add context</button></div>`,
   },
 
@@ -149,7 +149,7 @@ export const SLIDES = [
     pulse: { p: 7.7, a: 0.3, v: 0 },
     ring: { w: 0.11, s: 0.9 },
     L: [],
-    html: `${H("Someone is below.<br>Waiting.", "", "t-xl", "pair", 1075, "I'll move again when the space is clear.")}`,
+    html: `${H("Someone is below<br>Waiting", "", "t-xl", "pair", 1075, "I'll move again when the space is clear")}`,
   },
 
   // 읽고 따라보기: 아래 블롭만 노트를 셀 때마다 주색이 바뀐다
@@ -202,7 +202,7 @@ export const SLIDES = [
       <div class="a look-right" style="right:${X(PAGE)};top:${Y(480)};text-align:right"><p class="t-l">Where you're looking</p></div>
       <div class="row right look-right" style="right:${X(PAGE)};top:${Y(600)}"><button class="pill">Urban plants and daylight</button><button class="pill ghost">+ Still adding</button></div>
       <div class="a look-right" style="right:${X(PAGE)};top:${Y(680)};text-align:right"><p class="t-xs">Leaving this spot in 3:12</p></div>
-      <div class="later">${H('<span class="ln">‘Reading reviews’ hasn’t</span><br>been seen in a while.', "", "t-l", "break", 800, "Brought out 3 notes that were missed in grouping.")}
+      <div class="later">${H('<span class="ln">‘Reading reviews’ hasn’t</span><br>been seen in a while', "", "t-l", "break", 800, "Brought out 3 notes that were missed in grouping")}
       <div class="float float-pills"><button class="pill ghost" style="--x:${X(975)};--y:${Y(300)}">Reading reviews</button><button class="pill ghost" style="--x:${X(884)};--y:${Y(450)}">Checking the weather app</button><button class="pill ghost" style="--x:${X(955)};--y:${Y(600)}">Time spent getting lost</button></div></div>`,
   },
 
@@ -217,7 +217,7 @@ export const SLIDES = [
     pulse: { p: 5.9, a: 0.4, v: 0 },
     ring: { w: 0.13, s: 1 },
     L: [],
-    html: `${H('<span class="ln">‘Reading reviews’ hasn’t</span><br>been seen in a while.', "Holding it out", "t-l", "break")}
+    html: `${H('<span class="ln">‘Reading reviews’ hasn’t</span><br>been seen in a while', "Holding it out", "t-l", "break")}
       <div class="row left" style="left:${X(121)};top:${Y(330)};transform:translateY(calc(-50% + 30px))"><button class="pill ghost" data-go="+1">I'll take it</button><button class="pill ghost" data-go="+1">Not now</button></div>`,
   },
 
@@ -234,8 +234,8 @@ export const SLIDES = [
     pulse: { p: 5.6, a: 0.35, v: 0 },
     ring: { w: 0.12, s: 1 },
     L: [],
-    html: `${H("Here's one people walked past:<br>‘The day someone said my name right’.", "Bring back", "t-l", "break")}
-      <div class="print" style="left:${X(PAGE)};top:${Y(560)}"><i></i><span>Printing...</span></div>
+    html: `${H("Here's one people walked past:<br>‘The day someone said my name right’", "Bring back", "t-l", "break")}
+      <div class="print" style="left:${X(PAGE)};top:${Y(560)}"><i></i><span>Printing</span></div>
       <div class="field read-pills"><div class="read-one" style="left:${X(880)};top:${Y(575)};opacity:0"><em>Bottom right</em><button class="pill">The day someone said my name right</button></div></div>
       <div class="row left later" style="left:${X(PAGE)};top:${Y(560)}"><button class="pill light">Holding it out</button></div>
       <div class="row later" style="top:${Y(665)}"><button class="pill light keep" data-go="+1">I'll take it</button><button class="pill" data-go="+1">Not now</button></div>`,
@@ -265,7 +265,7 @@ export const SLIDES = [
     pulse: { p: 5.6, a: 0.35, v: 0 },
     ring: { w: 0.12, s: 1 },
     L: [],
-    html: `${H('<span class="ln">Okay, ‘Checking the weather app’</span><br>is with Rest on the move.', "", "t-l", "break")}`,
+    html: `${H('<span class="ln">Okay, ‘Checking the weather app’</span><br>is with Rest on the move', "", "t-l", "break")}`,
   },
 
   // 사람이 방향을 준다 → 그 순서대로 다시 본다
@@ -297,7 +297,7 @@ export const SLIDES = [
     pulse: { p: 5.6, a: 0.35, v: 0 },
     ring: { w: 0.13, s: 1 },
     L: [],
-    html: `${H('<span class="ln">Which note goes</span><br><span class="ln">in which spot?</span>', "", "t-l", "break", 850, "Tell me, and I'll pick it up and move it.")}
+    html: `${H('<span class="ln">Which note goes</span><br><span class="ln">in which spot?</span>', "", "t-l", "break", 850, "Tell me, and I'll pick it up and move it")}
       <div class="float float-pills field"><button class="pill dir" data-at="400" style="--x:${X(239)};--y:${Y(500)}">Waiting can be rest<em class="badge">3</em></button><button class="pill dir" data-at="2200" style="--x:${X(681)};--y:${Y(676)}">Time spent getting lost<em class="badge">1</em></button><button class="pill dir" data-at="4000" style="--x:${X(955)};--y:${Y(534)}">Rest on the move<em class="badge">4</em></button></div>`,
   },
 
@@ -321,7 +321,7 @@ export const SLIDES = [
     pulse: { p: 5.9, a: 0.3, v: 0 },
     ring: { w: 0.13, s: 1 },
     L: [],
-    html: `${H('<span class="ln">‘Time spent getting lost’</span><br><span class="ln">has been waiting on hold.</span>', "Picking up ‘Time spent getting lost’ from the hold pile", "t-l", "hold-now break")}
+    html: `${H('<span class="ln">‘Time spent getting lost’</span><br><span class="ln">has been waiting on hold</span>', "Picking up ‘Time spent getting lost’ from the hold pile", "t-l", "hold-now break")}
       <div class="float float-pills hold-now"><button class="pill ghost hold" style="--x:${X(919)};--y:${Y(484)}">Time spent getting lost</button></div>
       <div class="later">${H("Is ‘Time spent getting lost’<br>closer to Waiting can be rest<br>or Rest on the move?", "", "t-l", "break")}
       <div class="row" style="top:${Y(665)}"><button class="pill light norush">No rush, I'll wait</button></div>
@@ -343,7 +343,7 @@ export const SLIDES = [
     html: `${H("Where does ‘Time spent getting lost’ go now?", "No rush, I'll wait", "t-l", "place-now")}
       <!-- 제목(작은 줄 + 두 줄) 바로 아래 60 띄워서 -->
       <div class="row left place-now" style="left:${X(HEAD[0])};top:${Y(392)}"><button class="pill ghost" data-go="+1">Waiting can be rest</button><button class="pill ghost" data-go="+1">Rest on the move</button><button class="pill ghost" data-go="+1">Keep it on hold</button></div>
-      <div class="later">${H("Looking again,<br>biggest impact first.", "", "t-xl", "break")}
+      <div class="later">${H("Looking again,<br>biggest impact first", "", "t-xl", "break")}
       <div class="row left" style="left:${X(PAGE)};top:${Y(400)}"><button class="pill" data-go="+1">Waiting can be rest<em class="badge">1</em></button><button class="pill" data-go="+1">Rest on the move<em class="badge">2</em></button><button class="pill" data-go="+1">Time spent getting lost<em class="badge">3</em></button></div></div>`,
   },
 
@@ -355,7 +355,7 @@ export const SLIDES = [
     pulse: { p: 5.6, a: 0.35, v: 0 },
     ring: { w: 0.12, s: 1 },
     L: [],
-    html: `${H("Okay, it goes with Rest on the move.", "")}`,
+    html: `${H("Okay, it goes with Rest on the move", "")}`,
   },
 
   // 끝: 오늘 묶음을 보여 준 뒤, 다음 그룹을 기다리는 화면으로 바뀐다
@@ -371,10 +371,10 @@ export const SLIDES = [
     pulse: { p: 8.4, a: 0.3, v: 0 },
     ring: { w: 0.145, s: 1 },
     L: [core()],
-    html: `${HC("Done for now.", "‘Reading reviews’ got a second look today.", 240, "done-now")}
+    html: `${HC("Done for now", "‘Reading reviews’ got a second look today", 240, "done-now")}
       <div class="row done-now" style="top:${Y(450)}"><button class="pill">Waiting can be rest<em class="cnt">3</em></button><button class="pill">Rest on the move<em class="cnt">5</em></button></div>
       <div class="row done-now" style="top:${Y(540)}"><button class="pill ghost" data-go="0">Pass it to the next group →</button></div>
-      <div class="later">${HC("Waiting for the<br>next group.", "Rest in Seoul, 2030", 200, "break handoff")}
+      <div class="later">${HC("Waiting for the<br>next group", "Rest in Seoul, 2030", 200, "break handoff")}
       <div class="row" style="top:${Y(520)}"><button class="pill">Waiting can be rest<em class="badge">3</em></button><button class="pill">Rest on the move<em class="badge">5</em></button></div></div>`,
   },
 ];

@@ -14,8 +14,8 @@ export default function Screen() {
         center
         y={240}
         width={1150}
-        sub="‘Reading reviews’ got a second look today."
-        title="Done for now."
+        sub="‘Reading reviews’ got a second look today"
+        title="Done for now"
       />
       <Row y={450}>
         <Pill>

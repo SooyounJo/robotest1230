@@ -226,7 +226,7 @@ export default function RobotDisplay() {
   useEffect(() => { pushState.current?.(); }, [now, playing, paused, speed, begun, mode, enterN]);
   useEffect(() => {
     if (!engine || !room || !remoteConfigured()) return;
-    let link = null, controls = 0, alive = true;
+    let link = null, controls = 0, beams = 0, alive = true;
     const voice = engine.voice;
     const snapshot = () => {
       const L = live.current, s = SLIDES[L.now], sc = engine.scene();
@@ -239,7 +239,8 @@ export default function RobotDisplay() {
         age: sc.age, dwell: dwellOf(s, engine), lines: lineInfo(s.label), edits: voiceEdits().length, t: Date.now(),
       };
     };
-    const sendState = () => { if (link && controls) link.send("state", snapshot()); };
+    // 빔 화면(/beam?room=…)도 같은 state 신호를 받는다
+    const sendState = () => { if (link && (controls || beams)) link.send("state", snapshot()); };
     pushState.current = sendState;
     const result = (key, r) => { link?.send("line:result", { key, ...r }); sendState(); };
     const handle = async (e, d = {}) => {
@@ -263,7 +264,7 @@ export default function RobotDisplay() {
     };
     joinRoom(room, "screen", {
       onMessage: (e, d) => { handle(e, d); },
-      onPeers: (p) => { controls = p.control; setRemote((x) => ({ ...x, phones: p.control })); sendState(); },
+      onPeers: (p) => { controls = p.control; beams = p.beam; setRemote((x) => ({ ...x, phones: p.control })); sendState(); },
       onStatus: (st) => setRemote((x) => ({ ...x, status: st })),
     }).then((l) => { if (alive) link = l; else l.close(); });
     const beat = setInterval(sendState, 800);

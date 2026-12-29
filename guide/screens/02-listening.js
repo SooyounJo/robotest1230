@@ -11,7 +11,7 @@ export default function Screen() {
   return (
     <>
       <Center y={200}>
-        <Title>What shall we talk about today?</Title>
+        <Title>Reading the board for today's topic</Title>
       </Center>
       <Row y={454}>
         <Lead>Seoul, 2030</Lead>

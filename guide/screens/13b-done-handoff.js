@@ -23,7 +23,7 @@ export default function Screen() {
           <>
             Waiting for the
             <br />
-            next group.
+            next group
           </>
         }
       />

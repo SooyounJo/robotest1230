@@ -1,9 +1,9 @@
 {
   "Listening": {
     "id": "listening",
-    "sig": "7218312e27c9",
-    "text": "Hi, I'm the robot on this board. What shall we talk about today?",
-    "ms": 3390
+    "sig": "543e555debed",
+    "text": "Reading the board for today's topic",
+    "ms": 2197
   },
   "Refine": {
     "id": "refine",

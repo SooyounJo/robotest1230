@@ -16,7 +16,7 @@ export default function Screen() {
           <>
             Here&apos;s one people walked past:
             <br />
-            ‘The day someone said my name right’.
+            ‘The day someone said my name right’
           </>
         }
       />

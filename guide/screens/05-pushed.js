@@ -6,5 +6,5 @@ import { Headline } from "../components/Text";
 export const meta = { step: "Pushed", status: "" };
 
 export default function Screen() {
-  return <Headline width={1075} title={<>Someone is below.<br />Waiting.</>} foot="I'll move again when the space is clear." />;
+  return <Headline width={1075} title={<>Someone is below<br />Waiting</>} foot="I'll move again when the space is clear" />;
 }

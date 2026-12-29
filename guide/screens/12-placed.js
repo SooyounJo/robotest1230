@@ -6,5 +6,5 @@ import { Headline } from "../components/Text";
 export const meta = { step: "Placed", status: "Group" };
 
 export default function Screen() {
-  return <Headline title="Okay, it goes with Rest on the move." />;
+  return <Headline title="Okay, it goes with Rest on the move" />;
 }

@@ -15,7 +15,7 @@ export default function Screen() {
           <>
             <Line>‘Time spent getting lost’</Line>
             <br />
-            <Line>has been waiting on hold.</Line>
+            <Line>has been waiting on hold</Line>
           </>
         }
       />

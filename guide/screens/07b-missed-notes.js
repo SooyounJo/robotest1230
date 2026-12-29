@@ -15,10 +15,10 @@ export default function Screen() {
           <>
             <Line>‘Reading reviews’ hasn’t</Line>
             <br />
-            been seen in a while.
+            been seen in a while
           </>
         }
-        foot="Brought out 3 notes that were missed in grouping."
+        foot="Brought out 3 notes that were missed in grouping"
       />
       {/* 제목 둘째 줄 끝과 닿지 않게 931 → 975 */}
       <FloatPill kind="ghost" x={975} y={300}>

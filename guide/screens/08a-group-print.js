@@ -15,13 +15,13 @@ export default function Screen() {
           <>
             Here&apos;s one people walked past:
             <br />
-            ‘The day someone said my name right’.
+            ‘The day someone said my name right’
           </>
         }
       />
       {/* 제목이 네 줄(아래 끝 523)이라 그 아래로 520 → 560 */}
       <PrintBar x={0} y={560} fill={0.7}>
-        Printing...
+        Printing
       </PrintBar>
     </>
   );

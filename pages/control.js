@@ -2,11 +2,10 @@ import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import { cleanRoom, joinRoom, newRoom, remoteConfigured, supabaseUsageUrl } from "@/lib/remote";
 import { CAPTION } from "@/data/captions";
-import LineCard from "@/components/LineCard";
+import { BEAM_SPEEDS, cleanBeamSpeed, loadBeamSpeed, saveBeamSpeed } from "@/lib/beamClock";
 
 // ───────── 폰 리모컨: /control?room=… ─────────
-// PC에서 /?room=… 로 연 화면을 조종한다 (재생·장면·속도·소리·볼륨·대사 고치기). 연결은 lib/remote.js (Supabase Realtime)
-// 대사 만들기는 PC가 한다: 폰은 문장만 보내고, 음성은 PC에 저장되어 PC 스피커로 나온다
+// PC에서 /?room=… 로 연 화면을 조종한다 (재생·장면·속도·소리·볼륨). 연결은 lib/remote.js (Supabase Realtime)
 const SPEEDS = [0.5, 1, 1.5, 2];
 
 export default function Control() {
@@ -101,35 +100,42 @@ function Remote({ room }) {
   const [st, setSt] = useState(null);         // PC가 보낸 상태
   const [conn, setConn] = useState("connecting");
   const [pc, setPc] = useState(0);            // 접속한 PC 화면 수
-  const [msgs, setMsgs] = useState({});
-  const [busy, setBusy] = useState({});
-  const [extra, setExtra] = useState([]);
   const [vol, setVol] = useState(null);       // 슬라이더를 움직이는 동안의 값
   const link = useRef(null);
   const recv = useRef(0);
   const stRef = useRef(null);
   const [sim, setSim] = useState(true);       // 3D 시뮬레이션 보기 (끄면 배터리를 아낀다)
+  const [beamSpeed, setBeamSpeed] = useState(1);
+  const beamSpeedRef = useRef(1);
+
+  useEffect(() => {
+    const v = loadBeamSpeed(room);
+    beamSpeedRef.current = v;
+    setBeamSpeed(v);
+  }, [room]);
 
   useEffect(() => {
     let alive = true;
     joinRoom(room, "control", {
       onStatus: setConn,
-      onPeers: (p) => { setPc(p.screen); if (p.screen) link.current?.send("hello"); },
+      onPeers: (p) => {
+        setPc(p.screen);
+        if (p.screen) link.current?.send("hello");
+        if (p.beam) link.current?.send("beam:speed", { v: beamSpeedRef.current });
+      },
       onMessage: (e, d) => {
         if (e === "state") { recv.current = performance.now(); stRef.current = d; setSt(d); }
-        if (e === "line:result") {
-          if (d.key) setMsgs((m) => ({ ...m, [d.key]: d.msg }));
-          else setMsgs((m) => ({ ...m, _: d.msg }));
-          if (d.key) setBusy((b) => ({ ...b, [d.key]: !!d.busy }));
+        if (e === "beam:ask") link.current?.send("beam:speed", { v: beamSpeedRef.current });
+        if (e === "beam:speed" && d) {
+          const v = cleanBeamSpeed(d.v);
+          beamSpeedRef.current = v;
+          setBeamSpeed(v);
+          saveBeamSpeed(room, v);
         }
       },
-    }).then((l) => { if (alive) { link.current = l; l.send("hello"); } else l.close(); });
+    }).then((l) => { if (alive) { link.current = l; l.send("hello"); l.send("beam:speed", { v: beamSpeedRef.current }); } else l.close(); });
     return () => { alive = false; link.current?.close(); };
   }, [room]);
-
-  // 장면이 바뀌면 그 장면에서 추가하던 줄·메시지를 비운다
-  const label = st?.label;
-  useEffect(() => { setExtra([]); setMsgs({}); setBusy({}); }, [label]);
 
   // 지금 장면의 경과 시간: 마지막으로 받은 상태에서 흐른 만큼 폰에서 이어 잰다 (멈춤이 아니면 장면은 계속 흐른다)
   const ageNow = useRef(() => {
@@ -141,6 +147,13 @@ function Remote({ room }) {
   const simSpeed = useRef(() => stRef.current?.speed || 1).current;
 
   const send = (e, d) => link.current?.send(e, d);
+  const sendBeamSpeed = (v) => {
+    const next = cleanBeamSpeed(v);
+    beamSpeedRef.current = next;
+    setBeamSpeed(next);
+    saveBeamSpeed(room, next);
+    send("beam:speed", { v: next });
+  };
   const volT = useRef(0);
   const sendVol = (v) => {
     setVol(v);
@@ -150,14 +163,6 @@ function Remote({ room }) {
 
   const online = conn === "live" && pc > 0 && st;
   const pos = st ? st.steps.findIndex((x) => x.i === st.i) : -1;
-  const lines = st ? [...st.lines, ...extra.filter((k) => !st.lines.some((l) => l.key === k)).map((k) => ({ key: k, text: "", def: "", at: 300, ms: 0, edited: false, audio: false }))] : [];
-  const addKey = () => {
-    const keys = lines.map((l) => l.key);
-    let k = label, n = 2;
-    if (keys.includes(k)) { while (keys.includes(`${label} ${n}`)) n++; k = `${label} ${n}`; }
-    setExtra((x) => [...x, k]);
-  };
-  const lineMsg = (key, msg) => setMsgs((m) => ({ ...m, [key]: msg }));
 
   return (
     <>
@@ -214,6 +219,15 @@ function Remote({ room }) {
 
           <section className="ctl-card ctl-opts">
             <div className="ctl-opt">
+              <span className="ctl-k ctl-k-wide">빔 속도</span>
+              <div className="ctl-seg" role="group" aria-label="빔 속도">
+                {BEAM_SPEEDS.map((v) => <button type="button" key={v} aria-pressed={beamSpeed === v} onClick={() => sendBeamSpeed(v)}>{v}×</button>)}
+              </div>
+            </div>
+          </section>
+
+          <section className="ctl-card ctl-opts">
+            <div className="ctl-opt">
               <span className="ctl-k">소리</span>
               <button type="button" className={st.muted ? "ctl-sw" : "ctl-sw on"} aria-pressed={!st.muted} onClick={() => send("mute", { v: !st.muted })}>{st.muted ? "꺼짐" : "켜짐"}</button>
               <input
@@ -235,33 +249,13 @@ function Remote({ room }) {
             <p className="ctl-cap">{CAPTION[st.label] ?? ""}</p>
           </section>
 
-          <section className="ctl-lines">
-            <h2>대사 · {st.label}</h2>
-            <div className="vl">
-              {lines.length ? lines.map((l) => (
-                <LineCard
-                  key={l.key}
-                  line={l}
-                  busy={!!busy[l.key]}
-                  msg={msgs[l.key]}
-                  onMake={(text, at) => { setBusy((b) => ({ ...b, [l.key]: true })); lineMsg(l.key, "PC로 보내는 중…"); send("line:make", { key: l.key, text, at }); }}
-                  onAt={(at) => send("line:at", { key: l.key, at })}
-                  onReset={() => { send("line:reset", { key: l.key }); if (!l.def) setExtra((x) => x.filter((e) => e !== l.key)); }}
-                  onListen={() => send("line:listen", { key: l.key })}
-                />
-              )) : <p className="vl-empty">이 장면에는 대사가 없습니다.</p>}
-              <button type="button" className="vl-add" onClick={addKey}>+ 대사 추가</button>
-            </div>
-            <p className="ctl-note small">듣기·만들기 소리는 PC 스피커로 나옵니다. 고친 대사는 PC 브라우저에 저장됩니다.</p>
-            <div className="ctl-row">
-              <span className="ctl-k">PC에 고친 대사 {st.edits}개{msgs._ ? ` · ${msgs._}` : ""}</span>
-              <button type="button" disabled={!st.edits} onClick={() => send("export")}>PC에서 내보내기</button>
-            </div>
-          </section>
-
-          <Usage link={link} refreshKey={st.edits} />
+          <Usage link={link} />
         </>
       ) : null}
+
+      <div className="ctl-dock">
+        <a className="ctl-beam" href={`/control/beam?room=${room}`}>빔 조정</a>
+      </div>
     </>
   );
 }
@@ -304,12 +298,11 @@ function RemoteSim({ getScene, getSpeed }) {
 }
 
 // 남은 사용량: ElevenLabs 크레딧(서버 /api/usage) · Supabase 메시지(이 연결에서 센 수 + 대시보드 링크)
-function Usage({ link, refreshKey }) {
+function Usage({ link }) {
   const [el, setEl] = useState(null);
   const [rt, setRt] = useState(null);
   const load = () => fetch("/api/usage").then((r) => r.json()).then(setEl, () => setEl({ error: "불러오지 못했습니다" }));
   useEffect(() => { load(); const id = setInterval(load, 60000); return () => clearInterval(id); }, []);
-  useEffect(() => { const id = setTimeout(load, 1500); return () => clearTimeout(id); }, [refreshKey]);
   useEffect(() => { const tick = () => setRt(link.current?.stats?.() ?? null); tick(); const id = setInterval(tick, 2000); return () => clearInterval(id); }, [link]);
   const pct = el && !el.error && el.limit ? Math.min(1, el.used / el.limit) : 0;
   const mins = rt ? Math.max(1, Math.round((Date.now() - rt.since) / 60000)) : 0;
