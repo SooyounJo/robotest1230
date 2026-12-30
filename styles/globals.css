@@ -309,6 +309,20 @@ body {
   margin: 0;
   letter-spacing: -0.01em;
 }
+/* 밝은 블롭 테두리 위에서도 글자가 읽히게, 글자 뒤에 옅은 어두운 번짐 */
+.screen .t-l,
+.screen .t-xl,
+.screen .t-m,
+.screen .t-s,
+.screen .t-xs,
+.screen .t-topic,
+.screen .lead,
+.screen .count2 .num {
+  text-shadow:
+    0 0 14px rgba(6, 8, 24, 0.58),
+    0 0 28px rgba(6, 8, 24, 0.34),
+    0 1px 4px rgba(0, 0, 20, 0.42);
+}
 .t-topic {
   font-size: calc(68 * var(--u));
   font-weight: 200;
@@ -2138,11 +2152,13 @@ a.ctl-sub {
   max-width: 276px;
   margin: 0;
   min-height: 48px;
+  padding: 0 12px;
   border-radius: 99px;
   background: #d7c6ff;
   color: #191c22;
   font-weight: 500;
   text-decoration: none;
+  text-align: center;
 }
 .ctl-back {
   display: inline-flex;
@@ -2158,6 +2174,14 @@ a.ctl-sub {
 }
 .ctl-map {
   padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.ctl-style .ctl-card {
+  margin-top: 14px;
+}
+.ctl-style .ctl-seg button {
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 0 6px;
 }
 .map-lead {
   margin: 12px 2px 0;
@@ -2269,6 +2293,9 @@ html:has(.beam) nextjs-portal {
   pointer-events: none;
   background: transparent;
 }
+.beam canvas.beam-look-text {
+  background: transparent;
+}
 .beam-done {
   position: absolute;
   inset: 0;
@@ -2285,6 +2312,38 @@ html:has(.beam) nextjs-portal {
 }
 .beam-text-page .beam-fit {
   background: #000000;
+  overflow: visible;
+}
+.beam-scan-word {
+  position: absolute;
+  white-space: nowrap;
+  font-family: "Wanted Sans", sans-serif;
+  font-weight: 500;
+  font-size: clamp(36px, 7.2vw, 96px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  transform: translate(calc(-100% + 0.6em), -50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.beam-scan-word span {
+  display: block;
+  padding: 0.6em;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 300% 100%;
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-image: linear-gradient(90deg, #000 0 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 0 40%, transparent 60%);
+}
+.beam-scan-word .glow {
+  position: absolute;
+  inset: 0;
+  filter: blur(0.16em);
+  opacity: 0.7;
 }
 .beam-word {
   position: absolute;

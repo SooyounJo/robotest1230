@@ -2,10 +2,14 @@ import Head from "next/head";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { cleanRoom, joinRoom, remoteConfigured } from "@/lib/remote";
-import { mountBeam } from "@/lib/beam";
+import { BEAM } from "@/data/beam";
+import { beamAt, mountBeam } from "@/lib/beam";
+import { loadPlace, mountLook } from "@/lib/beamLooks";
 import { beamTextAt, beamTextHoldAlpha } from "@/lib/beamText";
 import { applyWarp, cleanWarp, defaultWarp, loadWarp, saveWarp } from "@/lib/beamWarp";
 import { cleanBeamSpeed, createBeamClock, loadBeamSpeed, saveBeamSpeed } from "@/lib/beamClock";
+import { createBeamPreview, isBeamPreview } from "@/lib/beamPreview";
+import { cleanBeamStyle, loadBeamStyle, saveBeamStyle } from "@/lib/beamStyle";
 
 const GradientText = dynamic(() => import("@/components/GradientText"), { ssr: false });
 const BEAM_COLORS = ["#5227FF", "#FF9FFC", "#B497CF"];
@@ -19,13 +23,24 @@ export default function Beam() {
   const fitRef = useRef(null);
   const ref = useRef(null);
   const gridRef = useRef(null);
+  const lookRef = useRef(null);
+  const lookTextRef = useRef(null);
   const wordRef = useRef(null);
   const lineRef = useRef({ text: "", hop: false });
   const [line, setLine] = useState({ text: "", hop: false });
+  const [lookOn, setLookOn] = useState(false);
+  const styleNow = useRef("1");
 
   useEffect(() => {
-    const room = cleanRoom(new URLSearchParams(location.search).get("room"));
+    const q = new URLSearchParams(location.search);
+    const room = cleanRoom(q.get("room"));
+    const demo = isBeamPreview();
+    const demoScene = demo ? createBeamPreview() : null;
+    let beamStyle = demo ? cleanBeamStyle(q.get("style")) : (room ? loadBeamStyle(room) : "1");
+    styleNow.current = beamStyle;
+    setLookOn(beamStyle === "2");
     let link = null, alive = true, st = null, recv = 0, screens = 0, live = false;
+    if (ref.current) ref.current.dataset.style = beamStyle;
     let warp = room ? loadWarp(room) : defaultWarp();
     let map = { live: false, test: true, preview: true };
     let prevLabel = null, hold = null, textRaf = 0;
@@ -52,7 +67,7 @@ export default function Beam() {
       link?.send("beam:speed", { v: clock.getSpeed() });
     };
 
-    if (room && remoteConfigured()) {
+    if (!demo && room && remoteConfigured()) {
       joinRoom(room, "beam", {
         onStatus: (s) => { live = s === "live"; if (live) { link?.send("hello"); tell(); } },
         onPeers: (p) => {
@@ -70,15 +85,40 @@ export default function Beam() {
             paint();
           }
           if (e === "beam:speed" && d) applySpeed(cleanBeamSpeed(d.v));
+          if (e === "beam:style" && d) {
+            beamStyle = cleanBeamStyle(d.style);
+            styleNow.current = beamStyle;
+            setLookOn(beamStyle === "2");
+            if (room) saveBeamStyle(room, beamStyle);
+            if (ref.current) ref.current.dataset.style = beamStyle;
+          }
         },
       }).then((l) => { if (alive) { link = l; if (live) { l.send("hello"); tell(); } } else l.close(); }, (err) => console.error(err));
-    } else {
+    } else if (!demo) {
       console.warn(room ? "Supabase 환경변수가 없습니다." : "/beam?room=방이름 으로 열어 주세요.");
     }
 
     // 마지막으로 받은 상태에서 흐른 만큼 이어 잰다. 신호가 오래 끊기면 끈다
-    const scene = () => clock.read(st, recv, live, screens);
+    const scene = () => (demo ? demoScene() : clock.read(st, recv, live, screens));
     const stop = mountBeam(ref.current, scene, () => ({ preview: map.live && map.preview }));
+    const place = { ...loadPlace(room, "read"), sat: 0.58 };
+    const lookView = () => {
+      if (styleNow.current !== "2") return null;
+      if (map.live && map.preview) return { t: 2600 + performance.now(), alpha: 1, settle: 0, text: "Thinking", hop: true, textAlpha: 1, textT: -1 };
+      const s = scene();
+      if (!s) return null;
+      const b = beamAt(s.label, s.age), w = beamTextAt(s.label, s.age, null);
+      if (!b && !w) return null;
+      const spec = BEAM[s.label];
+      const since = spec?.for ? s.age - (spec.at + spec.for + 700) : -1;
+      return {
+        t: b ? b.t : 99999, alpha: b ? Math.min(1, b.t / 250) : 0, settle: b ? b.settle : 1,
+        text: w ? w.text : "", hop: !!w?.hop, textAlpha: w ? w.alpha : 0, textT: w && since >= 0 ? since : -1,
+      };
+    };
+    const stopLook = lookRef.current && lookTextRef.current
+      ? mountLook(lookRef.current, lookTextRef.current, lookView, () => place)
+      : () => {};
 
     let lastText = "", prevAlpha = 0, fadingOut = false;
     const show = (text, hop, alpha) => {
@@ -155,6 +195,7 @@ export default function Beam() {
       alive = false;
       cancelAnimationFrame(textRaf);
       stop();
+      stopLook();
       link?.close();
       lock?.release().catch(() => {});
       removeEventListener("resize", paint);
@@ -178,8 +219,10 @@ export default function Beam() {
       <main className="beam">
         <div className="beam-pin" ref={pinRef}>
           <div className="beam-fit" ref={fitRef}>
-            <canvas ref={ref} />
-            <div className="beam-word" ref={wordRef}>
+            <canvas ref={ref} style={{ visibility: lookOn ? "hidden" : "visible" }} />
+            <canvas ref={lookRef} style={{ visibility: lookOn ? "visible" : "hidden" }} />
+            <canvas className="beam-look-text" ref={lookTextRef} style={{ visibility: lookOn ? "visible" : "hidden" }} />
+            <div className="beam-word" ref={wordRef} style={{ visibility: lookOn ? "hidden" : "visible" }}>
               {line.text ? (
                 line.hop || line.text === "Thinking" ? (
                   [...line.text].map((ch, i) => (

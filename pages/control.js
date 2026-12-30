@@ -4,6 +4,8 @@ import { cleanRoom, joinRoom, newRoom, remoteConfigured, supabaseUsageUrl } from
 import { CAPTION } from "@/data/captions";
 import { BEAM } from "@/data/beam";
 import { BEAM_SPEEDS, cleanBeamSpeed, loadBeamSpeed, saveBeamSpeed } from "@/lib/beamClock";
+import { cleanBeamLook, loadBeamLook, saveBeamLook } from "@/lib/beamScan";
+import { cleanBeamStyle, loadBeamStyle, saveBeamStyle } from "@/lib/beamStyle";
 
 // ───────── 폰 리모컨: /control?room=… ─────────
 // PC에서 /?room=… 로 연 화면을 조종한다 (재생·장면·속도·소리·볼륨). 연결은 lib/remote.js (Supabase Realtime)
@@ -115,11 +117,15 @@ function Remote({ room }) {
   const [sim, setSim] = useState(true);       // 3D 시뮬레이션 보기 (끄면 배터리를 아낀다)
   const [beamSpeed, setBeamSpeed] = useState(1);
   const beamSpeedRef = useRef(1);
+  const beamLookRef = useRef("1");
+  const beamStyleRef = useRef("1");
 
   useEffect(() => {
     const v = loadBeamSpeed(room);
     beamSpeedRef.current = v;
     setBeamSpeed(v);
+    beamLookRef.current = loadBeamLook(room);
+    beamStyleRef.current = loadBeamStyle(room);
   }, [room]);
 
   useEffect(() => {
@@ -129,19 +135,37 @@ function Remote({ room }) {
       onPeers: (p) => {
         setPc(p.screen);
         if (p.screen) link.current?.send("hello");
-        if (p.beam) link.current?.send("beam:speed", { v: beamSpeedRef.current });
+        if (p.beam) {
+          link.current?.send("beam:speed", { v: beamSpeedRef.current });
+          link.current?.send("beam:scan", { look: beamLookRef.current });
+          link.current?.send("beam:style", { style: beamStyleRef.current });
+        }
       },
       onMessage: (e, d) => {
         if (e === "state") { recv.current = performance.now(); stRef.current = d; setSt(d); }
-        if (e === "beam:ask") link.current?.send("beam:speed", { v: beamSpeedRef.current });
+        if (e === "beam:ask") {
+          link.current?.send("beam:speed", { v: beamSpeedRef.current });
+          link.current?.send("beam:scan", { look: beamLookRef.current });
+          link.current?.send("beam:style", { style: beamStyleRef.current });
+        }
         if (e === "beam:speed" && d) {
           const v = cleanBeamSpeed(d.v);
           beamSpeedRef.current = v;
           setBeamSpeed(v);
           saveBeamSpeed(room, v);
         }
+        if (e === "beam:scan" && d) {
+          const look = cleanBeamLook(d.look);
+          beamLookRef.current = look;
+          saveBeamLook(room, look);
+        }
+        if (e === "beam:style" && d) {
+          const style = cleanBeamStyle(d.style);
+          beamStyleRef.current = style;
+          saveBeamStyle(room, style);
+        }
       },
-    }).then((l) => { if (alive) { link.current = l; l.send("hello"); l.send("beam:speed", { v: beamSpeedRef.current }); } else l.close(); });
+    }).then((l) => { if (alive) { link.current = l; l.send("hello"); l.send("beam:speed", { v: beamSpeedRef.current }); l.send("beam:scan", { look: beamLookRef.current }); l.send("beam:style", { style: beamStyleRef.current }); } else l.close(); });
     return () => { alive = false; link.current?.close(); };
   }, [room]);
 
@@ -262,7 +286,7 @@ function Remote({ room }) {
       ) : null}
 
       <div className="ctl-dock">
-        <a className="ctl-beam" href={`/beam/text?room=${room}`} target="_blank" rel="noreferrer">빔 텍스트</a>
+        <a className="ctl-beam" href={`/control/beam-style?room=${room}`}>빔 스타일 변경</a>
         <a className="ctl-beam" href={`/control/beam?room=${room}`}>빔 조정</a>
       </div>
     </>
