@@ -296,7 +296,7 @@ export const SLIDES = [
     pulse: { p: 5.6, a: 0.35, v: 0 },
     ring: { w: 0.13, s: 1 },
     L: [],
-    html: `${H('<span class="ln">Which note goes</span><br><span class="ln">in which spot?</span>', "", "t-l", "break", 850, "Tell me, and I'll pick it up and move it")}
+    html: `${H('<span class="ln">Which note goes</span><br><span class="ln">in which spot?</span>', "", "t-l", "break", 850, "I'll pick it up and move it")}
       <div class="float float-pills field"><button class="pill dir" data-at="400" style="--x:${X(239)};--y:${Y(500)}">Waiting can be rest<em class="badge">3</em></button><button class="pill dir" data-at="2200" style="--x:${X(681)};--y:${Y(676)}">Time spent getting lost<em class="badge">1</em></button><button class="pill dir" data-at="4000" style="--x:${X(955)};--y:${Y(534)}">Rest on the move<em class="badge">4</em></button></div>`,
   },
 
@@ -322,7 +322,7 @@ export const SLIDES = [
     L: [],
     html: `${H('<span class="ln">‘Time spent getting lost’</span><br><span class="ln">has been waiting on hold</span>', "Picking up ‘Time spent getting lost’ from the hold pile", "t-l", "hold-now break")}
       <div class="float float-pills hold-now"><button class="pill ghost hold" style="--x:${X(919)};--y:${Y(484)}">Time spent getting lost</button></div>
-      <div class="later">${H("Is ‘Time spent getting lost’<br>closer to Waiting can be rest<br>or Rest on the move?", "", "t-l", "break")}
+      <div class="later">${H("Waiting can be rest<br>or Rest on the move?", "", "t-l", "break")}
       <div class="row" style="top:${Y(665)}"><button class="pill light norush">No rush, I'll wait</button></div>
       <div class="row left" style="left:${X(PAGE)};top:${Y(460)}"><button class="pill" data-go="+1">Waiting can be rest</button><button class="pill" data-go="+1">Rest on the move</button><button class="pill ghost" data-go="+1">Move it on the board</button></div></div>`,
   },

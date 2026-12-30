@@ -13,9 +13,7 @@ export default function Screen() {
       <Headline
         title={
           <>
-            Is ‘Time spent getting lost’
-            <br />
-            closer to Waiting can be rest
+            Waiting can be rest
             <br />
             or Rest on the move?
           </>

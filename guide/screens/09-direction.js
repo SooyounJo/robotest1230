@@ -18,7 +18,7 @@ export default function Screen() {
             <Line>in which spot?</Line>
           </>
         }
-        foot="Tell me, and I'll pick it up and move it"
+        foot="I'll pick it up and move it"
       />
       <FloatPill x={239} y={500}>
         Waiting can be rest<Badge>3</Badge>

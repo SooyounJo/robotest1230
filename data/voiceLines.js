@@ -11,13 +11,13 @@ export const VOICE = {
 export const LINES = {
   Listening: "Reading the board for today's topic",
   Refine: "It seems you're focusing on this topic",
-  Notes: "Write your ideas on post-its and stick them on the board. I'll read them as you go.",
-  Pushed: "Someone is below me. I'll wait, and move again when the space is clear.",
+  Notes: "Write your ideas on post-its and stick them on the board.",
+  Pushed: "I'll move again when the space is clear.",
   Follow: "Now I'm looking at the right side.",
   Missed: "'Reading reviews' hasn't been seen in a while. I brought out three notes that were missed.",
   Group: "Here's one people walked past: 'The day someone said my name right.' Would you like to take it?",
-  Direction: "Which note goes in which spot? Tell me, and I'll pick it up and move it.",
-  "On hold": "'Time spent getting lost' has been waiting on hold. Is it closer to Waiting can be rest, or Rest on the move?",
+  Direction: "Which note goes in which spot? I'll pick it up and move it.",
+  "On hold": "'Time spent getting lost' has been waiting on hold. Waiting can be rest, or Rest on the move?",
   Place: "Looking again, biggest impact first.",
   Placed: "Okay, it goes with Rest on the move.",
   Done: "Done for now. 'Reading reviews' got a second look today.",
@@ -35,7 +35,7 @@ export const AT = {
   Missed: 8900, // 'Reading reviews' 문장이 뜰 때 (splitAt 8600 + 280)
   Group: 300,
   Direction: 300,
-  "On hold": 300, // 두 번째 문장(Is it closer…)은 질문이 뜰 무렵에 나온다
+  "On hold": 300, // 두 번째 문장(Waiting can be rest…)은 질문이 뜰 무렵에 나온다
   Place: 5500, // 'Looking again' 문장이 뜰 때 (splitAt 5200 + 280)
   Placed: 300,
   Done: 1000, // 끝음(data/sfx.js done, 1.5초)이 잦아든 뒤에

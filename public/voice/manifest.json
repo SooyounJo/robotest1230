@@ -13,15 +13,15 @@
   },
   "Notes": {
     "id": "notes",
-    "sig": "99a07d21ae9e",
-    "text": "Write your ideas on post-its and stick them on the board. I'll read them as you go.",
-    "ms": 4551
+    "sig": "0d631a155402",
+    "text": "Write your ideas on post-its and stick them on the board.",
+    "ms": 3320
   },
   "Pushed": {
     "id": "pushed",
-    "sig": "36703d3d0039",
-    "text": "Someone is below me. I'll wait, and move again when the space is clear.",
-    "ms": 4180
+    "sig": "3e259a927df7",
+    "text": "I'll move again when the space is clear.",
+    "ms": 2066
   },
   "Follow": {
     "id": "follow",
@@ -43,15 +43,15 @@
   },
   "Direction": {
     "id": "direction",
-    "sig": "ebbe1d76fab5",
-    "text": "Which note goes in which spot? Tell me, and I'll pick it up and move it.",
-    "ms": 4226
+    "sig": "fce283c88987",
+    "text": "Which note goes in which spot? I'll pick it up and move it.",
+    "ms": 3372
   },
   "On hold": {
     "id": "on-hold",
-    "sig": "c88be1983fee",
-    "text": "'Time spent getting lost' has been waiting on hold. Is it closer to Waiting can be rest, or Rest on the move?",
-    "ms": 6687
+    "sig": "aec46f9a370b",
+    "text": "'Time spent getting lost' has been waiting on hold. Waiting can be rest, or Rest on the move?",
+    "ms": 5959
   },
   "Place": {
     "id": "place",
