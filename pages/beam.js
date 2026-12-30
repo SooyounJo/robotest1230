@@ -1,10 +1,14 @@
 import Head from "next/head";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { cleanRoom, joinRoom, remoteConfigured } from "@/lib/remote";
 import { mountBeam } from "@/lib/beam";
 import { beamTextAt, beamTextHoldAlpha } from "@/lib/beamText";
 import { applyWarp, cleanWarp, defaultWarp, loadWarp, saveWarp } from "@/lib/beamWarp";
 import { cleanBeamSpeed, createBeamClock, loadBeamSpeed, saveBeamSpeed } from "@/lib/beamClock";
+
+const GradientText = dynamic(() => import("@/components/GradientText"), { ssr: false });
+const BEAM_COLORS = ["#5227FF", "#FF9FFC", "#B497CF"];
 
 // ───────── 빔 프로젝터 화면: /beam?room=… ─────────
 // 메인 화면(/?room=…)이 보내는 state 신호를 같은 방에서 받아 함께 바뀐다. 연결은 lib/remote.js (Supabase Realtime)
@@ -176,9 +180,27 @@ export default function Beam() {
           <div className="beam-fit" ref={fitRef}>
             <canvas ref={ref} />
             <div className="beam-word" ref={wordRef}>
-              {[...line.text].map((ch, i) => (
-                <span key={`${line.text}-${i}`} style={{ "--i": String(i) }}>{ch === " " ? "\u00a0" : ch}</span>
-              ))}
+              {line.text ? (
+                line.hop || line.text === "Thinking" ? (
+                  [...line.text].map((ch, i) => (
+                    <span key={`${line.text}-${i}`} style={{ "--i": String(i) }}>{ch === " " ? "\u00a0" : ch}</span>
+                  ))
+                ) : (
+                  <GradientText
+                    colors={BEAM_COLORS}
+                    animationSpeed={8}
+                    variant="linear"
+                    yoyo={false}
+                    scale={3}
+                    angle={90}
+                    glow={0}
+                  >
+                    {[...line.text].map((ch, i) => (
+                      <span key={`${line.text}-${i}`} style={{ "--i": String(i) }}>{ch === " " ? "\u00a0" : ch}</span>
+                    ))}
+                  </GradientText>
+                )
+              ) : null}
             </div>
             <canvas className="beam-grid" ref={gridRef} />
           </div>

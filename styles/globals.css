@@ -2307,6 +2307,11 @@ html:has(.beam) nextjs-portal {
   animation: beam-hop calc(1.15s / var(--beam-speed, 1)) cubic-bezier(.2, .75, .25, 1) infinite;
   animation-delay: calc(var(--i) * 28ms / var(--beam-speed, 1));
 }
+.beam:not(.beam-text-page) .beam-word .gradient-text,
+.beam:not(.beam-text-page) .beam-word .gradient-text span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
 .beam canvas.beam-grid {
   z-index: 2;
 }
