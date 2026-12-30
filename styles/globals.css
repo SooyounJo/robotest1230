@@ -1636,6 +1636,12 @@ html:has(.ctl) body {
   background: var(--ink);
   color: #191c22;
 }
+.ctl-steps button.has-beam {
+  box-shadow: inset 0 0 0 1.5px rgba(215, 198, 255, 0.9);
+}
+.ctl-steps button.has-beam[aria-current="step"] {
+  box-shadow: inset 0 0 0 1.5px #6d5a9a;
+}
 .ctl-opt {
   display: flex;
   align-items: center;

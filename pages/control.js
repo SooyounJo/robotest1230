@@ -2,6 +2,7 @@ import Head from "next/head";
 import { useEffect, useRef, useState } from "react";
 import { cleanRoom, joinRoom, newRoom, remoteConfigured, supabaseUsageUrl } from "@/lib/remote";
 import { CAPTION } from "@/data/captions";
+import { BEAM } from "@/data/beam";
 import { BEAM_SPEEDS, cleanBeamSpeed, loadBeamSpeed, saveBeamSpeed } from "@/lib/beamClock";
 
 // ───────── 폰 리모컨: /control?room=… ─────────
@@ -213,7 +214,7 @@ function Remote({ room }) {
             </div>
             <div className="ctl-steps">
               {st.steps.map((x, n) => (
-                <button type="button" key={x.i} aria-current={x.i === st.i ? "step" : undefined} className={x.part === 1 ? "p1" : undefined} onClick={() => send("go", { i: x.i })}>{n + 1} {x.label}</button>
+                <button type="button" key={x.i} aria-current={x.i === st.i ? "step" : undefined} className={[x.part === 1 ? "p1" : "", BEAM[x.label] ? "has-beam" : ""].filter(Boolean).join(" ") || undefined} onClick={() => send("go", { i: x.i })}>{n + 1} {x.label}</button>
               ))}
             </div>
             <div className="ctl-opt">
